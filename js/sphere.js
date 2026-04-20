@@ -133,6 +133,16 @@ async function askQuestion() {
         answerDisplay.style.transform = "scale(1)";
     }, 100);
 
+    // ---- НОВЫЙ БЛОК: отправка данных боту ----
+    if (window.Telegram && Telegram.WebApp) {
+        const payload = {
+            question: question,
+            answer: answer
+        };
+        Telegram.WebApp.sendData(JSON.stringify(payload));
+    }
+    // -----------------------------------------
+
     console.log(`Вопрос: ${question} → Ответ: ${answer} (режим: ${classicModeOnly ? "классический" : "магический"})`);
 }
 
