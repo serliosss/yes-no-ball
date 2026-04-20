@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Магический шар | Telegram Mini App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #0b0c1e 0%, #1a1f35 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, 'Inter', sans-serif;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* Контейнер приложения */
+        .app-container {
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        /* Магический шар */
+        .magic-ball {
+            width: 260px;
+            height: 260px;
+            background: radial-gradient(circle at 35% 30%, #2a2e5c, #0f1123);
+            border-radius: 50%;
+            box-shadow: 0 25px 45px rgba(0,0,0,0.5), inset 0 -10px 15px rgba(0,0,0,0.3), inset 0 8px 12px rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Анимация покачивания */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Блик на шаре */
+        .magic-ball::before {
+            content: "";
+            position: absolute;
+            top: 15%;
+            left: 18%;
+            width: 40%;
+            height: 25%;
+            background: radial-gradient(ellipse, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0) 80%);
+            border-radius: 50%;
+            filter: blur(2px);
+            pointer-events: none;
+        }
+
+        /* Внутренний круг (экран шара) */
+        .ball-inner {
+            width: 120px;
+            height: 120px;
+            background: #0a0c1a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.8), 0 0 20px rgba(255,215,0,0.3);
+            transition: all 0.3s;
+            backdrop-filter: blur(2px);
+        }
+
+        /* Текст ответа */
+        .answer-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ffdf8c;
+            text-shadow: 0 0 8px #ffaa33, 0 0 3px #000;
+            letter-spacing: 2px;
+            transition: transform 0.2s;
+            font-family: monospace;
+        }
+
+        /* Анимация тряски при вопросе */
+        .shake {
+            animation: shakeAnim 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+        }
+
+        @keyframes shakeAnim {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            20% { transform: translate(-5px, 2px) rotate(-2deg); }
+            40% { transform: translate(5px, -3px) rotate(2deg); }
+            60% { transform: translate(-3px, 1px) rotate(-1deg); }
+            80% { transform: translate(3px, -1px) rotate(1deg); }
+            100% { transform: translate(0, 0) rotate(0); }
+        }
+
+        /* Вспышка */
+        .flash {
+            animation: flashAnim 0.25s ease-out;
+        }
+
+        @keyframes flashAnim {
+            0% { box-shadow: 0 0 0 0 rgba(255,215,0,0.8); background: radial-gradient(circle at 35% 30%, #5e5f9e, #2a2e5c);}
+            50% { box-shadow: 0 0 30px 20px rgba(255,215,0,0.9); background: radial-gradient(circle at 35% 30%, #f9f0b0, #d4af37);}
+            100% { box-shadow: 0 0 0 0 rgba(255,215,0,0); background: radial-gradient(circle at 35% 30%, #2a2e5c, #0f1123);}
+        }
+
+        /* Поле ввода вопроса */
+        .question-input {
+            width: 100%;
+            background: rgba(20, 24, 45, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,215,0,0.3);
+            border-radius: 60px;
+            padding: 16px 24px;
+            font-size: 1.1rem;
+            color: #ffffff;
+            outline: none;
+            text-align: center;
+            font-weight: 500;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .question-input:focus {
+            border-color: #ffd966;
+            box-shadow: 0 0 12px rgba(255,215,0,0.4);
+            background: rgba(30, 34, 65, 0.9);
+        }
+
+        .question-input::placeholder {
+            color: #a0a5c0;
+            font-weight: normal;
+        }
+
+        /* Кнопка спросить */
+        .ask-button {
+            background: linear-gradient(135deg, #ffd966, #ffaa33);
+            border: none;
+            border-radius: 60px;
+            padding: 14px 32px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #1e1f2c;
+            width: 100%;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            font-family: inherit;
+            letter-spacing: 1px;
+        }
+
+        .ask-button:active {
+            transform: scale(0.96);
+            background: linear-gradient(135deg, #ffcc55, #ff9911);
+        }
+
+        /* Кнопка очистить */
+        .clear-button {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,215,0,0.4);
+            border-radius: 40px;
+            padding: 10px 20px;
+            color: #ffdd99;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+            width: auto;
+            margin-top: 8px;
+        }
+
+        .clear-button:active {
+            background: rgba(255,215,0,0.2);
+        }
+
+        /* Подсказка */
+        .hint {
+            color: #8d93b0;
+            font-size: 0.8rem;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        /* Адаптив */
+        @media (max-width: 500px) {
+            .magic-ball { width: 200px; height: 200px; }
+            .ball-inner { width: 90px; height: 90px; }
+            .answer-text { font-size: 1.3rem; }
+            .question-input { padding: 12px 20px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="magic-ball" id="magicBall">
+            <div class="ball-inner" id="ballInner">
+                <div class="answer-text" id="answerDisplay">?</div>
+            </div>
+        </div>
+
+        <input type="text" class="question-input" id="questionInput" placeholder="Задай вопрос, на который можно ответить «Да» или «Нет»...">
+        <button class="ask-button" id="askBtn">🔮 Спросить шар</button>
+        <button class="clear-button" id="clearBtn">⟳ Очистить</button>
+        <div class="hint">Кликни на шар или нажми кнопку — получишь ответ</div>
+    </div>
+
+    <script>
+        // Массив ответов (только "Да" / "Нет" + магические синонимы, но по сути бинарные)
+        // Можно оставить классические Да/Нет, но добавим для интереса пару вариаций.
+        // Строго по заданию: "да" или "нет", но красивее с разнообразием.
+        const answers = [
+            "ДА", "НЕТ",
+            "БЕЗУСЛОВНО", "АБСОЛЮТНО НЕТ",
+            "ВСЕ ЗНАКИ УКАЗЫВАЮТ НА ДА", "НЕ РАССЧИТЫВАЙ",
+            "СЛЕДУЕТ ДОВЕРИТЬСЯ — ДА", "МОЙ ОТВЕТ — НЕТ",
+            "ОПРЕДЕЛЁННО ДА", "ОТРИЦАТЕЛЬНО"
+        ];
+
+        // Функция получения случайного ответа
+        function getRandomAnswer() {
+            return answers[Math.floor(Math.random() * answers.length)];
+        }
+
+        // Элементы DOM
+        const magicBall = document.getElementById('magicBall');
+        const answerDisplay = document.getElementById('answerDisplay');
+        const questionInput = document.getElementById('questionInput');
+        const askBtn = document.getElementById('askBtn');
+        const clearBtn = document.getElementById('clearBtn');
+
+        // Анимация тряски и вспышки
+        function animateBall() {
+            return new Promise((resolve) => {
+                magicBall.classList.add('shake');
+                magicBall.classList.add('flash');
+                setTimeout(() => {
+                    magicBall.classList.remove('shake');
+                    magicBall.classList.remove('flash');
+                    resolve();
+                }, 400);
+            });
+        }
+
+        // Основной метод "задать вопрос"
+        async function askQuestion() {
+            let question = questionInput.value.trim();
+            if (question === "") {
+                // Если вопрос пустой, показываем просьбу с лёгкой анимацией
+                answerDisplay.style.transform = "scale(1.1)";
+                answerDisplay.textContent = "?";
+                setTimeout(() => answerDisplay.style.transform = "", 200);
+                // вибро (если поддерживается)
+                if (navigator.vibrate) navigator.vibrate(100);
+                questionInput.placeholder = "Напиши вопрос!";
+                setTimeout(() => questionInput.placeholder = "Задай вопрос, на который можно ответить «Да» или «Нет»...", 1500);
+                return;
+            }
+
+            // Визуальная обратная связь (вибрация на мобильных)
+            if (navigator.vibrate) navigator.vibrate(50);
+
+            // Анимация шара
+            await animateBall();
+
+            // Получаем ответ
+            const answer = getRandomAnswer();
+            
+            // Плавная смена текста с микро-анимацией
+            answerDisplay.style.transform = "scale(0.9)";
+            answerDisplay.textContent = answer;
+            setTimeout(() => {
+                answerDisplay.style.transform = "scale(1)";
+            }, 100);
+
+            // Дополнительный эффект: меняем цвет тени шара на мгновение (уже сделано во flash)
+            // Очищаем поле ввода? Не обязательно, но можно оставить как есть.
+            // Логируем в консоль для отладки
+            console.log(`Вопрос: ${question} → Ответ: ${answer}`);
+        }
+
+        // Очистка поля ввода и сброс ответа на "?"
+        function clearQuestion() {
+            questionInput.value = "";
+            questionInput.focus();
+            answerDisplay.style.transform = "scale(0.8)";
+            answerDisplay.textContent = "?";
+            setTimeout(() => answerDisplay.style.transform = "", 150);
+            if (navigator.vibrate) navigator.vibrate(20);
+        }
+
+        // События
+        askBtn.addEventListener('click', askQuestion);
+        clearBtn.addEventListener('click', clearQuestion);
+        magicBall.addEventListener('click', askQuestion);
+        
+        // Нажатие Enter в поле ввода
+        questionInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                askQuestion();
+            }
+        });
+
+        // Инициализация: лёгкий приветственный эффект
+        setTimeout(() => {
+            answerDisplay.textContent = "✨";
+            setTimeout(() => answerDisplay.textContent = "?", 1000);
+        }, 300);
+
+        // Telegram WebApp готово (опционально, можно уведомить, что приложение открыто)
+        if (window.Telegram && Telegram.WebApp) {
+            Telegram.WebApp.ready();
+            Telegram.WebApp.expand(); // на весь экран
+        }
+    </script>
+</body>
+</html>
