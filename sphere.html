@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Магический шар | Предсказание</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/sphere.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="nav-back">
+            <button class="back-button" id="backBtn">← Назад в меню</button>
+        </div>
+
+        <div class="mode-switch-container">
+            <span class="mode-label">🎭 Режим ответов:</span>
+            <label class="switch">
+                <input type="checkbox" id="modeToggle">
+                <span class="slider round"></span>
+            </label>
+            <span class="mode-status" id="modeStatus">Классический (Да/Нет)</span>
+        </div>
+
+        <div class="magic-ball" id="magicBall">
+            <div class="ball-inner" id="ballInner">
+                <div class="answer-text" id="answerDisplay">?</div>
+            </div>
+        </div>
+
+        <input type="text" class="question-input" id="questionInput" placeholder="Задай вопрос, на который можно ответить «Да» или «Нет»...">
+
+        <div class="button-group">
+            <button class="ask-button" id="askBtn">🔮 Спросить шар</button>
+            <button class="random-question-btn" id="randomBtn">🎲 Случайный вопрос</button>
+        </div>
+        <div class="button-group">
+            <button class="clear-button" id="clearBtn">⟳ Очистить поле</button>
+        </div>
+
+        <div class="hint">Кликни на шар или нажми кнопку — получишь ответ</div>
+    </div>
+
+    <script src="js/sphere.js"></script>
+    <script src="js/stars.js"></script>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script>
+        if (window.Telegram && Telegram.WebApp) {
+            Telegram.WebApp.ready();
+            Telegram.WebApp.expand();
+        }
+    </script>
+</body>
+</html>

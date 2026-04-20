@@ -1,0 +1,352 @@
+/* ========== СТРАНИЦА ШАРА ========== */
+.app-container {
+    width: 100%;
+    max-width: 550px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* Кнопка назад */
+.nav-back {
+    width: 100%;
+    text-align: left;
+    margin-bottom: 5px;
+}
+
+.back-button {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,215,0,0.4);
+    border-radius: 40px;
+    padding: 8px 18px;
+    color: #ffdd99;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.back-button:hover {
+    background: rgba(255,215,0,0.25);
+    border-color: #ffd966;
+    color: #fff5e0;
+    transform: translateX(-2px);
+}
+
+.back-button:active {
+    transform: translateX(0px) scale(0.96);
+}
+
+/* Магический шар */
+.magic-ball {
+    width: 260px;
+    height: 260px;
+    background: radial-gradient(circle at 35% 30%, #2a2e5c, #0f1123);
+    border-radius: 50%;
+    box-shadow: 0 25px 45px rgba(0,0,0,0.5), inset 0 -10px 15px rgba(0,0,0,0.3), inset 0 8px 12px rgba(255,255,255,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    animation: float 3s ease-in-out infinite;
+}
+
+.magic-ball:hover {
+    transform: scale(1.02);
+    box-shadow: 0 30px 50px rgba(0,0,0,0.6), inset 0 -10px 15px rgba(0,0,0,0.3), inset 0 8px 12px rgba(255,255,255,0.3);
+}
+
+.magic-ball:active {
+    transform: scale(0.98);
+    transition: transform 0.05s;
+}
+
+.magic-ball::before {
+    content: "";
+    position: absolute;
+    top: 15%;
+    left: 18%;
+    width: 40%;
+    height: 25%;
+    background: radial-gradient(ellipse, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0) 80%);
+    border-radius: 50%;
+    filter: blur(2px);
+    pointer-events: none;
+    transition: opacity 0.2s;
+}
+.magic-ball:hover::before {
+    opacity: 0.8;
+}
+
+.ball-inner {
+    width: 120px;
+    height: 120px;
+    background: #0a0c1a;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.8), 0 0 20px rgba(255,215,0,0.3);
+    transition: all 0.3s;
+    backdrop-filter: blur(2px);
+}
+
+.magic-ball:hover .ball-inner {
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.9), 0 0 30px rgba(255,215,0,0.5);
+    background: #0e1025;
+}
+
+.answer-text {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #ffdf8c;
+    text-shadow: 0 0 8px #ffaa33, 0 0 3px #000;
+    letter-spacing: 2px;
+    transition: transform 0.2s, text-shadow 0.2s;
+    font-family: monospace;
+}
+
+.magic-ball:hover .answer-text {
+    text-shadow: 0 0 12px #ffaa33, 0 0 6px #000;
+}
+
+/* Поле ввода */
+.question-input {
+    width: 100%;
+    background: rgba(20, 24, 45, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,215,0,0.3);
+    border-radius: 60px;
+    padding: 16px 24px;
+    font-size: 1.1rem;
+    color: #ffffff;
+    outline: none;
+    text-align: center;
+    font-weight: 500;
+    transition: all 0.2s;
+    font-family: inherit;
+}
+
+.question-input:hover {
+    border-color: #ffd966;
+    background: rgba(30, 34, 65, 0.8);
+}
+
+.question-input:focus {
+    border-color: #ffd966;
+    box-shadow: 0 0 12px rgba(255,215,0,0.4);
+    background: rgba(30, 34, 65, 0.9);
+}
+
+/* Кнопки */
+.button-group {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    margin-top: 5px;
+    background: rgba(0,0,0,0.2);
+    border-radius: 80px;
+    padding: 5px;
+}
+
+.ask-button, .random-question-btn, .clear-button {
+    border: none;
+    border-radius: 60px;
+    padding: 12px 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    font-family: inherit;
+    flex: 1;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    opacity: 1;
+    backdrop-filter: blur(2px);
+}
+
+.ask-button {
+    background: linear-gradient(135deg, #ffd966, #ffaa33);
+    color: #1e1f2c;
+    font-size: 1.1rem;
+}
+
+.ask-button:hover {
+    background: linear-gradient(135deg, #ffe08a, #ffbb44);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.4);
+}
+
+.ask-button:active {
+    transform: translateY(2px) scale(0.96);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.random-question-btn {
+    background: rgba(100, 108, 180, 0.8);
+    color: white;
+    border: 1px solid #ffd966;
+}
+
+.random-question-btn:hover {
+    background: rgba(120, 128, 200, 0.9);
+    transform: translateY(-2px);
+    border-color: #ffcc55;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.4);
+}
+
+.random-question-btn:active {
+    transform: translateY(2px) scale(0.96);
+}
+
+.clear-button {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,215,0,0.4);
+    color: #ffdd99;
+}
+
+.clear-button:hover {
+    background: rgba(255,215,0,0.25);
+    transform: translateY(-2px);
+    border-color: #ffd966;
+}
+
+.clear-button:active {
+    transform: translateY(2px) scale(0.96);
+}
+
+/* Переключатель режима */
+.mode-switch-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 10px 20px;
+    border-radius: 50px;
+    width: 100%;
+    flex-wrap: wrap;
+    transition: background 0.2s;
+}
+
+.mode-switch-container:hover {
+    background: rgba(0, 0, 0, 0.45);
+}
+
+.mode-label {
+    font-size: 0.9rem;
+    color: #ccc;
+    transition: color 0.2s;
+}
+.mode-switch-container:hover .mode-label {
+    color: #ffdf8c;
+}
+
+.mode-status {
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #ffdf8c;
+    background: rgba(0,0,0,0.4);
+    padding: 4px 12px;
+    border-radius: 20px;
+    transition: background 0.2s, transform 0.1s;
+}
+.mode-status:active {
+    transform: scale(0.97);
+}
+
+/* Свитч */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 52px;
+    height: 26px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #3a3f6e;
+    transition: 0.3s;
+    border-radius: 34px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: 0.3s;
+    border-radius: 50%;
+}
+
+.switch:hover .slider {
+    background-color: #4a4f8e;
+    box-shadow: 0 0 6px rgba(255,215,0,0.5);
+}
+
+.slider:active:before {
+    transform: scale(0.9);
+}
+
+input:checked + .slider {
+    background-color: #ffaa33;
+}
+
+input:checked + .slider:before {
+    transform: translateX(26px);
+}
+
+.slider.round {
+    border-radius: 34px;
+}
+
+.slider.round:before {
+    border-radius: 50%;
+}
+
+/* Хинт */
+.hint {
+    color: #8d93b0;
+    font-size: 0.7rem;
+    text-align: center;
+    margin-top: 5px;
+    transition: color 0.2s;
+}
+.hint:hover {
+    color: #b0b5d0;
+}
+
+/* Адаптив */
+@media (max-width: 500px) {
+    .magic-ball { width: 200px; height: 200px; }
+    .ball-inner { width: 90px; height: 90px; }
+    .answer-text { font-size: 1.3rem; }
+    .question-input { padding: 12px 20px; font-size: 1rem; }
+    .button-group { flex-direction: column; gap: 8px; }
+    
+    /* На мобильных hover эффекты уменьшаем или убираем для экономии */
+    .magic-ball:hover {
+        transform: scale(1.01);
+    }
+    .ask-button:hover, .random-question-btn:hover, .clear-button:hover {
+        transform: translateY(-1px);
+    }
+}

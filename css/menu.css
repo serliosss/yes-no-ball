@@ -1,0 +1,247 @@
+/* ========== ХАБ "МАГИЧЕСКИЙ ШАРОЕБ" ========== */
+.hub-container {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    padding: 20px 0 40px;
+}
+
+/* Шапка */
+.hub-header {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.hub-icon {
+    font-size: 70px;
+    filter: drop-shadow(0 0 15px #ffaa33);
+    animation: float 3s ease-in-out infinite;
+    margin-bottom: 15px;
+    transition: transform 0.2s;
+}
+.hub-icon:hover {
+    transform: scale(1.05);
+}
+
+.hub-title {
+    font-size: 2.5rem;
+    background: linear-gradient(135deg, #ffdf8c, #ffaa33, #ff77aa);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(255,215,0,0.3);
+    transition: text-shadow 0.2s;
+}
+.hub-title:hover {
+    text-shadow: 0 0 18px rgba(255,215,0,0.6);
+}
+
+.hub-subtitle {
+    color: #c0c5e0;
+    font-size: 1rem;
+    margin-top: 10px;
+    opacity: 0.9;
+    transition: opacity 0.2s;
+}
+.hub-subtitle:hover {
+    opacity: 1;
+}
+
+/* Сетка карточек */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    width: 100%;
+    margin: 20px 0;
+}
+
+/* Карточка */
+.card {
+    background: rgba(20, 24, 45, 0.7);
+    backdrop-filter: blur(16px);
+    border-radius: 32px;
+    padding: 24px 20px;
+    text-align: center;
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.card.active {
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+.card.active:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: #ffd966;
+    box-shadow: 0 25px 40px rgba(0,0,0,0.6), 0 0 15px rgba(255,215,0,0.4);
+    background: rgba(30, 34, 65, 0.8);
+}
+
+.card.active:active {
+    transform: translateY(-2px) scale(0.98);
+    transition: transform 0.05s;
+}
+
+.card.disabled {
+    opacity: 0.8;
+    cursor: default;
+    filter: grayscale(0.1);
+}
+
+.card.disabled:hover {
+    transform: none;
+    border-color: rgba(255,215,0,0.2);
+    background: rgba(20, 24, 45, 0.7);
+}
+
+/* Иконка карточки */
+.card-icon {
+    font-size: 48px;
+    margin-bottom: 8px;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+    transition: transform 0.2s;
+}
+.card.active:hover .card-icon {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.card-title {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: #ffdf8c;
+    margin: 5px 0;
+    transition: text-shadow 0.2s;
+}
+.card.active:hover .card-title {
+    text-shadow: 0 0 8px #ffaa33;
+}
+
+.card-description {
+    color: #b0b5d0;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    margin: 8px 0;
+    transition: color 0.2s;
+}
+.card.active:hover .card-description {
+    color: #d0d5f0;
+}
+
+.card-button {
+    background: linear-gradient(135deg, #ffd966, #ffaa33);
+    border: none;
+    border-radius: 60px;
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #1e1f2c;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 10px;
+    width: 80%;
+    font-family: inherit;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.card.active .card-button:hover {
+    background: linear-gradient(135deg, #ffe08a, #ffbb44);
+    transform: scale(1.02);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+}
+
+.card.active .card-button:active {
+    transform: scale(0.96);
+    transition: transform 0.05s;
+}
+
+.card-button:disabled {
+    background: #4a4e70;
+    color: #aaa;
+    cursor: not-allowed;
+    transform: none;
+    filter: none;
+    box-shadow: none;
+}
+
+/* Бейджи */
+.card-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: #ffaa33;
+    color: #1e1f2c;
+    font-size: 0.7rem;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 30px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    transition: transform 0.2s, background 0.2s;
+}
+.card.active:hover .card-badge {
+    transform: scale(1.05);
+    background: #ffcc55;
+}
+
+.card-badge.soon {
+    background: #7c6a9e;
+    color: #ffecb3;
+}
+
+/* Футер */
+.hub-footer {
+    text-align: center;
+    color: #e0e5ff;  /* Светлее, чем было */
+    font-size: 0.85rem;
+    border-top: 1px solid rgba(255,215,0,0.5); /* Более яркая граница */
+    padding-top: 25px;
+    width: 100%;
+    margin-top: 20px;
+    text-shadow: 0 0 4px rgba(0,0,0,0.5);
+    background: rgba(0,0,0,0.2); /* Лёгкий затемнённый подложка для читаемости */
+    border-radius: 30px;
+    padding-bottom: 20px;
+}
+
+.hub-footer .small {
+    font-size: 0.75rem;
+    margin-top: 8px;
+    opacity: 0.9;
+    color: #ffdf8c; /* Золотистый акцент */
+    transition: opacity 0.2s, text-shadow 0.2s;
+}
+
+.hub-footer:hover .small {
+    opacity: 1;
+    text-shadow: 0 0 6px #ffaa33;
+}
+
+/* Адаптив */
+@media (max-width: 550px) {
+    .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    .hub-title {
+        font-size: 2rem;
+    }
+    .card-icon {
+        font-size: 40px;
+    }
+    .card.active:hover {
+        transform: translateY(-4px) scale(1.01);
+    }
+}
